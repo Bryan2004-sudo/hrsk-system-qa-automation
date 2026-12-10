@@ -1,0 +1,4 @@
+<?php
+require __DIR__.'/db.php'; post_only(); $u=actor(); require_teacher($u); $email=email_input($_POST,'student_email'); $subject=subject_by_name(text_input($_POST,'subject_name',100)); $s=one('SELECT grade_level FROM students WHERE email=?',[$email]); if(!$s||(int)$s['grade_level']!==(int)$subject['grade_level']) fail('Unknown student or subject'); if(!subject_allowed($u,$subject)) fail('Forbidden',403);
+$grades=[]; for($i=1;$i<=4;$i++){ $v=$_POST['q'.$i]??null; if(!is_string($v)||!preg_match('/^(?:\d{1,3})(?:\.\d{1,2})?$/D',$v)||(float)$v>100) fail('Invalid quarterly grade'); $grades[]=$v; }
+query('INSERT INTO student_grades(student_email,subject_id,q1,q2,q3,q4) VALUES(?,?,?,?,?,?) ON DUPLICATE KEY UPDATE q1=VALUES(q1),q2=VALUES(q2),q3=VALUES(q3),q4=VALUES(q4)',[$email,$subject['id'],...$grades]); ok();

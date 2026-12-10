@@ -1,0 +1,4 @@
+<?php
+require __DIR__.'/db.php'; get_only(); $u=actor(); $email=text_input($_GET,isset($_GET['parent_email'])?'parent_email':'student_email',255,false); own_email($u,$email); if(!admin($u)&&!in_array($u['role'],['Parent','Student/Parent'],true)) fail('Forbidden',403);
+$where=admin($u)?'(s.parent_email=? OR s.email=?)':($u['role']==='Parent'?'s.parent_email=?':'s.email=?'); $p=admin($u)?[$email,$email]:[$u['email']];
+reply(query("SELECT s.email AS student_email,s.name AS student_name,sub.subject_name,sg.q1,sg.q2,sg.q3,sg.q4,((sg.q1+sg.q2+sg.q3+sg.q4)/4) AS grade,(SELECT MIN(tu.name) FROM teacher_subjects ts JOIN users tu ON tu.email=ts.teacher_email WHERE ts.subject_id=sub.id) AS teacher_name FROM students s LEFT JOIN student_grades sg ON s.email=sg.student_email LEFT JOIN subjects sub ON sg.subject_id=sub.id WHERE $where",$p)->fetchAll());

@@ -1,0 +1,48 @@
+name: hrsk-qa-final
+services:
+  db:
+    image: mariadb:10.11
+    environment:
+      MARIADB_DATABASE: hrsk_final_db
+      MARIADB_USER: hrsk_qa
+      MARIADB_PASSWORD: qa-local-db-only
+      MARIADB_ROOT_PASSWORD: qa-local-root-only
+    volumes:
+      - qa_data:/var/lib/mysql
+      - ./database:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
+      interval: 5s
+      timeout: 5s
+      retries: 30
+      start_period: 15s
+  api:
+    build: .
+    ports:
+      - "127.0.0.1:8085:80"
+    environment:
+      HRSK_DB_HOST: db
+      HRSK_DB_NAME: hrsk_final_db
+      HRSK_DB_USER: hrsk_qa
+      HRSK_DB_PASSWORD: qa-local-db-only
+      HRSK_GOOGLE_CLIENT_ID: "${HRSK_GOOGLE_CLIENT_ID:-}"
+      HRSK_ALLOWED_ORIGINS: "http://127.0.0.1:7357,http://localhost:7357"
+    depends_on:
+      db:
+        condition: service_healthy
+  load:
+    build:
+      context: .
+      dockerfile: performance/Dockerfile
+    profiles: ["load"]
+    volumes:
+      - ./reports:/reports
+  zap:
+    image: ghcr.io/zaproxy/zaproxy:stable
+    profiles: ["zap"]
+    command: ["zap.sh", "-cmd", "-autorun", "/zap/wrk/zap.yaml"]
+    volumes:
+      - ./security/zap.yaml:/zap/wrk/zap.yaml:ro
+      - ./reports:/zap/wrk/reports
+volumes:
+  qa_data:

@@ -1,0 +1,50 @@
+[
+  {
+    "requests": 130,
+    "failures": 0,
+    "failure_pct": 0.0,
+    "p50_ms": 8.0,
+    "p95_ms": 1200.0,
+    "p99_ms": 2200.0,
+    "requests_per_second": 2.221958195396387,
+    "endpoints_observed": 5,
+    "gate_passed": false,
+    "users": 5,
+    "duration_seconds": 60,
+    "spawn_rate": 2,
+    "locust_exit_code": 0,
+    "scope": "read-only; four shared synthetic sessions; ramp included; no login timing"
+  },
+  {
+    "requests": 2720,
+    "failures": 0,
+    "failure_pct": 0.0,
+    "p50_ms": 6.0,
+    "p95_ms": 1000.0,
+    "p99_ms": 1900.0,
+    "requests_per_second": 22.81198139128112,
+    "endpoints_observed": 5,
+    "gate_passed": true,
+    "users": 50,
+    "duration_seconds": 120,
+    "spawn_rate": 5,
+    "locust_exit_code": 0,
+    "scope": "read-only; four shared synthetic sessions; ramp included; no login timing"
+  },
+  {
+    "requests": 7987,
+    "failures": 8,
+    "failure_pct": 0.1001627644923,
+    "p50_ms": 6.0,
+    "p95_ms": 800.0,
+    "p99_ms": 2100.0,
+    "requests_per_second": 44.56172746109391,
+    "endpoints_observed": 5,
+    "gate_passed": false,
+    "users": 100,
+    "duration_seconds": 180,
+    "spawn_rate": 5,
+    "locust_exit_code": 0,
+    "scope": "read-only; four shared synthetic sessions; ramp included; no login timing"
+  }
+]

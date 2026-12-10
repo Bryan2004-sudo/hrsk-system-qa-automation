@@ -1,0 +1,5 @@
+-r requirements.txt
+locust==2.48.0
+pip-audit>=2.7,<3
+
+psutil>=5.9,<8

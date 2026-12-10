@@ -1,0 +1,13 @@
+# Phase 5.1 run record
+- Date/time and operator:
+- Environment JSON filename / API and DB image IDs:
+- Docker CPU/memory allocation and host power mode:
+- Other running services and relevant conditions:
+- Regression HTML/XML: passed / failed / skipped / errors:
+- ZAP alerts, confidence, applicability and remediation:
+- Trivy API/DB scan counts and applicable critical/high triage:
+- Python/Composer audit outcome:
+- Each load tier/repeat: requests, failures, p95, p99, RPS, numeric gate, execution gate:
+- Correlated exception and server timestamps / resource observations:
+- Defect IDs, status and evidence links:
+- Release decision and remaining limitations:

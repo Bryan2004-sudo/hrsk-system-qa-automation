@@ -1,0 +1,4 @@
+<?php
+require __DIR__.'/db.php'; post_only(); require_admin(actor()); $f=$_FILES['image']??null;if(!is_array($f)||($f['error']??null)!==UPLOAD_ERR_OK||!is_string($f['tmp_name']??null)||!is_uploaded_file($f['tmp_name'])||$f['size']<1||$f['size']>5*1024*1024)fail('Invalid image upload');
+$mime=(new finfo(FILEINFO_MIME_TYPE))->file($f['tmp_name']);$types=['image/png'=>'png','image/jpeg'=>'jpg','image/webp'=>'webp'];$info=@getimagesize($f['tmp_name']);if(!isset($types[$mime])||!$info||$info['mime']!==$mime||$info[0]>4096||$info[1]>4096)fail('Unsupported image');
+$path='uploads/'.time().'_'.bin2hex(random_bytes(4)).'.'.$types[$mime];if(!move_uploaded_file($f['tmp_name'],__DIR__.'/'.$path))fail('Upload failed',500);try{query("INSERT INTO slideshow(image_url,caption) VALUES(?,'School Update')",[$path]);}catch(Throwable $e){@unlink(__DIR__.'/'.$path);throw $e;}ok(['url'=>$path]);

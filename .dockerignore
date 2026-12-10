@@ -1,0 +1,12 @@
+*
+!Dockerfile
+!composer.json
+!api/
+!api/**
+
+!composer.lock
+!security/
+!security/apache-hardening.conf
+
+!performance/
+!performance/**

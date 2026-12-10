@@ -1,0 +1,3 @@
+<?php
+echo "APACHE IS READING THIS FOLDER";
+?>

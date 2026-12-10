@@ -1,0 +1,74 @@
+env:
+  contexts:
+  - name: HRSK Final QA only
+    urls:
+    - http://api/hrsk_api/
+  parameters:
+    failOnError: true
+    failOnWarning: false
+    continueOnFailure: false
+jobs:
+- type: passiveScan-config
+  parameters:
+    scanOnlyInScope: true
+- type: requestor
+  requests:
+  - url: http://api/hrsk_api/test.php
+    method: GET
+    responseCode: 200
+  - url: http://api/hrsk_api/get_admin_stats.php
+    method: GET
+    responseCode: 401
+  - url: http://api/hrsk_api/get_pending_users.php
+    method: GET
+    responseCode: 401
+  - url: http://api/hrsk_api/get_teacher_students.php
+    method: GET
+    responseCode: 401
+  - url: http://api/hrsk_api/get_student_grades.php
+    method: GET
+    responseCode: 401
+  - url: http://api/hrsk_api/get_parent_child_data.php
+    method: GET
+    responseCode: 401
+  - url: http://api/hrsk_api/get_assignments.php
+    method: GET
+    responseCode: 401
+  - url: http://api/hrsk_api/get_teacher_assignments.php
+    method: GET
+    responseCode: 401
+  - url: http://api/hrsk_api/check_db.php
+    method: GET
+    responseCode: 401
+  - url: http://api/hrsk_api/check_assignments_table.php
+    method: GET
+    responseCode: 401
+  - url: http://api/hrsk_api/manage_announcements.php
+    method: GET
+    responseCode: 401
+  - url: http://api/hrsk_api/manage_slideshow.php
+    method: GET
+    responseCode: 401
+  - url: http://api/hrsk_api/get_admin_stats.php
+    method: OPTIONS
+    headers:
+    - 'Origin: https://untrusted.example.test'
+    - 'Access-Control-Request-Method: GET'
+    responseCode: 204
+- type: passiveScan-wait
+  parameters:
+    maxDuration: 5
+- type: report
+  parameters:
+    template: traditional-html
+    reportDir: /zap/wrk/reports
+    reportFile: zap-passive.html
+    reportTitle: HRSK Final QA unauthenticated passive assessment
+    reportDescription: Fixed local GET and OPTIONS routes only; no active scanning.
+- type: report
+  parameters:
+    template: traditional-json
+    reportDir: /zap/wrk/reports
+    reportFile: zap-passive.json
+    reportTitle: HRSK Final QA unauthenticated passive assessment
+    reportDescription: Fixed local GET and OPTIONS routes only; no active scanning.

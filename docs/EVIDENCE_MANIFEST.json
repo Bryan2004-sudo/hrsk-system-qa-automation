@@ -1,0 +1,60 @@
+{
+  "prior_archives": [
+    {
+      "filename": "HRSK-Phase3-QA.zip",
+      "sha256": "960478d995759021bb8dbc7b45216e8e6e18235424939393c476c72d32a59441",
+      "bytes": 49355
+    },
+    {
+      "filename": "HRSK-Phase3-Results.zip",
+      "sha256": "9af522416812827e8859e57c65411638ef4fb576d304c2c3197e92631fa4ae50",
+      "bytes": 36458
+    },
+    {
+      "filename": "HRSK-Phase4-Closure.zip",
+      "sha256": "c64b0f93c81f98ca5f078c07bc27a07775bb0878c755614479bc190648d98661",
+      "bytes": 11805
+    },
+    {
+      "filename": "HRSK-Phase4-Remediation.zip",
+      "sha256": "caca87e713a54b6675d2b08ab46163008f7668039a556d99aa9087611010d3fd",
+      "bytes": 78372
+    },
+    {
+      "filename": "HRSK-Phase4-Results.zip",
+      "sha256": "40605f7d89cdb611ebb004d060f17ae4374058b3bd349b912af88400c0af9d5d",
+      "bytes": 18354
+    },
+    {
+      "filename": "HRSK-Phase4-Triage.zip",
+      "sha256": "87e6957a414e73bae4c034f0140e2843285a803b731ba3ebf9fe2e468e273eb3",
+      "bytes": 13176
+    },
+    {
+      "filename": "HRSK-Phase5-QA.zip",
+      "sha256": "cc782bab73c755cdedf75c832042fe6441c3ab08eec07867c87409cb04554b76",
+      "bytes": 63933
+    },
+    {
+      "filename": "HRSK-Phase5-Results.zip",
+      "sha256": "59e06125aa509d0702dde7486b7446cc2c0da84bd8d05be94b08bd0e13710e77",
+      "bytes": 1055450
+    },
+    {
+      "filename": "HRSK-Phase5-Review.zip",
+      "sha256": "daff82ebc44b4814a120db4b6e62e86aba59c408607ab4dd10ef0cdd32b205fa",
+      "bytes": 8190
+    },
+    {
+      "filename": "HRSK-QA-Setup.zip",
+      "sha256": "8ac822b4e02d220dfb31bae24569eda69873235cb96d6f3557f9b7ad465ff6d6",
+      "bytes": 18736
+    },
+    {
+      "filename": "HRSK_1.zip",
+      "sha256": "697e753ff5d443276204a6ee61fa6721e25b5c32e1656fb84387974abf538132",
+      "bytes": 2210315
+    }
+  ],
+  "note": "Original archives are retained outside this package; fingerprints identify the exact supplied evidence. No old files copied to active reports."
+}
